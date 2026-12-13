@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const jwt = require('jsonwebtoken');
 const { ApolloServer } = require('@apollo/server');
 const { startStandaloneServer } = require('@apollo/server/standalone');
+const { ApolloServerPluginLandingPageLocalDefault } = require('@apollo/server/plugin/landingPage/default');
 const { User } = require('./models');
 const typeDefs = require('./graphql/schema');
 const { resolvers } = require('./graphql/resolvers');
@@ -12,7 +13,11 @@ async function start() {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
   await mongoose.connect(process.env.MONGODB_URI);
   console.log('Connected to MongoDB');
-  const server = new ApolloServer({ typeDefs, resolvers });
+  const server = new ApolloServer({
+    typeDefs,
+    resolvers,
+    plugins: [ApolloServerPluginLandingPageLocalDefault()]
+  });
   const { url } = await startStandaloneServer(server, {
     listen: { port: Number(process.env.PORT || 4000) },
     context: async ({ req }) => {
