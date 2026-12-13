@@ -1,0 +1,20 @@
+{
+  "collections": [
+    "users",
+    "profiles",
+    "accesslogs"
+  ],
+  "counts": {
+    "users": 2,
+    "profiles": 2,
+    "accesslogs": 6
+  },
+  "testUser": {
+    "role": "USER",
+    "isActive": false,
+    "deletedAt": "2026-12-13T21:03:58.696Z",
+    "storedPasswordIsBcrypt": true
+  },
+  "databaseName": "graphql_auth_api",
+  "node": "v22.23.4"
+}

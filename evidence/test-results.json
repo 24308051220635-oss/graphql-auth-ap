@@ -1,0 +1,177 @@
+{
+  "testedAt": "2026-12-13T21:04:00.909Z",
+  "username": "user95820752",
+  "email": "prueba-1797195820752@example.com",
+  "userId": "6b1f082fbb2af7d1a17c101f",
+  "checks": [
+    {
+      "test": "short-password",
+      "result": "ERROR",
+      "errors": [
+        {
+          "code": "BAD_USER_INPUT",
+          "message": "Password must be at least 6 characters"
+        }
+      ],
+      "status": "PASS_EXPECTED_ERROR"
+    },
+    {
+      "test": "register-user",
+      "result": "OK",
+      "data": {
+        "register": {
+          "user": {
+            "id": "6b1f082fbb2af7d1a17c101f",
+            "username": "user95820752",
+            "email": "prueba-1797195820752@example.com",
+            "role": "USER"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "wrong-password-login",
+      "result": "ERROR",
+      "errors": [
+        {
+          "code": "UNAUTHENTICATED",
+          "message": "Invalid credentials"
+        }
+      ],
+      "status": "PASS_EXPECTED_ERROR"
+    },
+    {
+      "test": "correct-password-login",
+      "result": "OK",
+      "data": {
+        "login": {
+          "user": {
+            "role": "USER"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "me-user",
+      "result": "OK",
+      "data": {
+        "me": {
+          "username": "user95820752",
+          "email": "prueba-1797195820752@example.com",
+          "role": "USER",
+          "profile": {
+            "firstName": "",
+            "lastName": "",
+            "phone": ""
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "profile-update",
+      "result": "OK",
+      "data": {
+        "updateMyProfile": {
+          "profile": {
+            "firstName": "Luis",
+            "lastName": "Prueba",
+            "phone": "555-0101"
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "users-blocked-for-user",
+      "result": "ERROR",
+      "errors": [
+        {
+          "code": "FORBIDDEN",
+          "message": "Admin access required"
+        }
+      ],
+      "status": "PASS_EXPECTED_ERROR"
+    },
+    {
+      "test": "admin-login",
+      "result": "OK",
+      "data": {
+        "role": "ADMIN"
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "users-allowed-for-admin",
+      "result": "OK",
+      "data": {
+        "users": [
+          {
+            "id": "6b1f082fbb2af7d1a17c101f",
+            "username": "user95820752",
+            "role": "USER"
+          },
+          {
+            "id": "6b1f06cdad10ed6f8576c057",
+            "username": "admin",
+            "role": "ADMIN"
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "logical-deactivation",
+      "result": "OK",
+      "data": {
+        "deactivateUser": {
+          "id": "6b1f082fbb2af7d1a17c101f",
+          "isActive": false,
+          "deletedAt": "2026-12-13T21:03:58.696Z"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "old-token-revoked",
+      "result": "ERROR",
+      "errors": [
+        {
+          "code": "UNAUTHENTICATED",
+          "message": "Authentication required"
+        }
+      ],
+      "status": "PASS_EXPECTED_ERROR"
+    },
+    {
+      "test": "deactivated-user-login",
+      "result": "ERROR",
+      "errors": [
+        {
+          "code": "FORBIDDEN",
+          "message": "User account is deactivated"
+        }
+      ],
+      "status": "PASS_EXPECTED_ERROR"
+    }
+  ],
+  "summary": {
+    "passed_checks": 12,
+    "check_statuses": {
+      "short-password": "PASS_EXPECTED_ERROR",
+      "register-user": "PASS",
+      "wrong-password-login": "PASS_EXPECTED_ERROR",
+      "correct-password-login": "PASS",
+      "me-user": "PASS",
+      "profile-update": "PASS",
+      "users-blocked-for-user": "PASS_EXPECTED_ERROR",
+      "admin-login": "PASS",
+      "users-allowed-for-admin": "PASS",
+      "logical-deactivation": "PASS",
+      "old-token-revoked": "PASS_EXPECTED_ERROR",
+      "deactivated-user-login": "PASS_EXPECTED_ERROR"
+    }
+  }
+}
