@@ -1,6 +1,6 @@
-const { gql } = require('graphql');
+const { parse } = require('graphql');
 
-const typeDefs = gql`
+const typeDefs = parse(`
   type Profile { firstName: String!, lastName: String!, phone: String! }
   type User { id: ID!, username: String!, email: String!, role: String!, isActive: Boolean!, deletedAt: String, profile: Profile }
   type AuthPayload { token: String!, user: User! }
@@ -17,5 +17,5 @@ const typeDefs = gql`
     updateMyProfile(input: ProfileInput!): User!
     deactivateUser(userId: ID!): User!
   }
-`;
+`);
 module.exports = typeDefs;
