@@ -2,8 +2,8 @@
 
 ## Autenticación, autorización y borrado lógico
 
-**Alumno(a):** ____________________________________  
-**Grupo:** ____________________  
+**Alumno(a):** Luis Angel Monarrez  
+**Grupo:** 5°G  
 **Fecha:** 13 de diciembre de 2026  
 **Repositorio:** [github.com/24308051220635-oss/graphql-auth-ap](https://github.com/24308051220635-oss/graphql-auth-ap)
 
@@ -60,22 +60,14 @@ La captura de Data Explorer muestra `graphql_auth_api` y las colecciones `access
 
 ### 3. Actualización de perfil y autorización por rol
 
-Extracto de las respuestas reales guardadas en `evidence/test-results.json`:
+Lámina gráfica basada en las respuestas reales guardadas en `evidence/test-results.json`.
 
-| Operación | Respuesta | Estado |
-|---|---|---|
-| `updateMyProfile` | Perfil actualizado | Aprobada |
-| `users` con token `USER` | `FORBIDDEN: Admin access required` | Aprobada |
-| `users` con token `ADMIN` | Consulta permitida | Aprobada |
+![Pruebas de actualización de perfil y autorización por rol](evidence-profile-auth.png)
 
 ### 4. Baja lógica y revocación de sesión
 
-Extracto de las respuestas reales guardadas en `evidence/test-results.json`:
+Lámina gráfica basada en las respuestas reales guardadas en `evidence/test-results.json`.
 
-| Operación | Respuesta | Estado |
-|---|---|---|
-| `deactivateUser` | `isActive: false`; `deletedAt` asignado | Aprobada |
-| `me` con token anterior | `UNAUTHENTICATED` | Aprobada |
-| Login de cuenta desactivada | `FORBIDDEN` | Aprobada |
+![Pruebas de baja lógica y revocación de sesión](evidence-deactivation-revocation.png)
 
-Las evidencias 3 y 4 son extractos sanitizados de las pruebas HTTP automatizadas; no son capturas de la interfaz de Apollo Studio. Los resultados y la vista de Atlas se incluyen sin credenciales ni tokens.
+Las evidencias 3 y 4 son resúmenes visuales de resultados HTTP automatizados, no capturas literales de Apollo Studio. Todos los resultados se presentan sin credenciales ni tokens.
